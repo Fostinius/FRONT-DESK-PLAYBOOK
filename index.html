@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Front Desk Playbook — Micha & Justin</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --gold: #B8924A;
+    --gold-light: #D4AF72;
+    --gold-pale: #F5EDD8;
+    --black: #1A1512;
+    --charcoal: #2D2520;
+    --mid: #5C4E44;
+    --muted: #9C8E84;
+    --bg: #FDFAF5;
+    --white: #FFFFFF;
+    --green: #3D7A5E;
+    --green-pale: #EBF5F0;
+    --red: #9B3A2E;
+    --red-pale: #FCF0EE;
+    --blue: #2B5F8A;
+    --blue-pale: #EDF4FB;
+    --border: #E8DFD0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--black);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--charcoal);
+    padding: 36px 40px 30px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .logo-block { }
+  .logo-block .salon-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+  .logo-block .doc-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .header-rule {
+    width: 1px;
+    height: 48px;
+    background: var(--mid);
+    margin: 0 32px;
+  }
+
+  .header-meta {
+    text-align: right;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  /* ── SEARCH / FILTER ── */
+  .toolbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 360px;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 8px 12px 8px 36px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--black);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--gold); }
+
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-tab {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mid);
+    cursor: pointer;
+    background: var(--white);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-tab:hover, .filter-tab.active {
+    background: var(--charcoal);
+    color: var(--gold-light);
+    border-color: var(--charcoal);
+  }
+
+  /* ── LAYOUT ── */
+  .main {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: calc(100vh - 130px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 53px;
+    height: calc(100vh - 53px);
+    overflow-y: auto;
+  }
+
+  .sidebar-section {
+    padding: 0 0 16px;
+  }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 20px 8px;
+  }
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--mid);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover {
+    background: var(--gold-pale);
+    color: var(--black);
+    border-left-color: var(--gold);
+  }
+  .sidebar-link.active {
+    background: var(--gold-pale);
+    color: var(--gold);
+    border-left-color: var(--gold);
+    font-weight: 600;
+  }
+  .sidebar-link .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-green { background: var(--green); }
+  .dot-gold  { background: var(--gold); }
+  .dot-red   { background: var(--red); }
+  .dot-blue  { background: var(--blue); }
+
+  /* ── CONTENT ── */
+  .content {
+    padding: 32px 48px;
+    max-width: 900px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 48px;
+    display: none;
+  }
+  .section.visible { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-green { background: var(--green-pale); }
+  .icon-gold  { background: var(--gold-pale); }
+  .icon-red   { background: var(--red-pale); }
+  .icon-blue  { background: var(--blue-pale); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .section-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── SCENARIO CARD ── */
+  .scenario {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .scenario:hover { box-shadow: 0 2px 12px rgba(184,146,74,0.1); }
+
+  .scenario-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+  }
+  .scenario-header:hover { background: var(--bg); }
+
+  .scenario-title {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--charcoal);
+    flex: 1;
+  }
+  .scenario-tags {
+    display: flex; gap: 6px;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .tag-en   { background: #EDF4FB; color: #2B5F8A; }
+  .tag-th   { background: #EBF5F0; color: #3D7A5E; }
+  .tag-both { background: var(--gold-pale); color: var(--gold); }
+
+  .chevron {
+    color: var(--muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .scenario.open .chevron { transform: rotate(180deg); }
+
+  .scenario-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+  }
+  .scenario.open .scenario-body { display: block; }
+
+  /* ── SCRIPT BLOCK ── */
+  .script-block {
+    margin: 14px 0;
+  }
+  .script-lang {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .script-lang::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .script-text {
+    background: var(--bg);
+    border-left: 3px solid var(--gold);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--charcoal);
+    position: relative;
+  }
+
+  .script-text.thai {
+    border-left-color: var(--green);
+    font-size: 14px;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 8px; right: 8px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    background: var(--white);
+    transition: all 0.15s;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+  /* ── TIPS & RULES ── */
+  .tip-box {
+    background: var(--gold-pale);
+    border: 1px solid #E8D5A8;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--charcoal);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-box .tip-icon { flex-shrink: 0; }
+
+  .rule-box {
+    background: var(--red-pale);
+    border: 1px solid #E8C4BF;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--charcoal);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .info-box {
+    background: var(--blue-pale);
+    border: 1px solid #BAD4EA;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--charcoal);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  /* ── STEPS ── */
+  .steps {
+    margin: 12px 0;
+    counter-reset: step;
+  }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text { font-size: 13px; color: var(--charcoal); }
+
+  /* ── QUICK REF TABLE ── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  .ref-table th {
+    background: var(--charcoal);
+    color: var(--gold-light);
+    padding: 9px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ref-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .ref-table tr:nth-child(even) td { background: var(--bg); }
+
+  /* ── PLACEHOLDER ── */
+  .placeholder {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── HIDDEN ── */
+  .hidden { display: none !important; }
+
+  /* ── PRINT ── */
+  @media print {
+    .toolbar, .sidebar { display: none; }
+    .main { grid-template-columns: 1fr; }
+    .section { display: block !important; }
+    .scenario-body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex; align-items:flex-end;">
+    <div class="logo-block">
+      <div class="salon-name">Micha &amp; Justin</div>
+      <div class="doc-label">Front Desk Playbook</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    Bangkok, Thailand<br>
+    Staff Reference Guide · 2025
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search scripts, situations…" oninput="filterContent()" />
+  </div>
+  <div class="filter-tabs" id="filterTabs">
+    <div class="filter-tab active" onclick="filterTab('all', this)">All</div>
+    <div class="filter-tab" onclick="filterTab('welcome', this)">Welcome</div>
+    <div class="filter-tab" onclick="filterTab('booking', this)">Bookings</div>
+    <div class="filter-tab" onclick="filterTab('payment', this)">Payment</div>
+    <div class="filter-tab" onclick="filterTab('digital', this)">WhatsApp / IG</div>
+    <div class="filter-tab" onclick="filterTab('complaint', this)">Complaints</div>
+    <div class="filter-tab" onclick="filterTab('noshow', this)">No-shows</div>
+    <div class="filter-tab" onclick="filterTab('retail', this)">Retail</div>
+  </div>
+</div>
+
+<div class="main">
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <div class="sidebar-link active" onclick="showSection('welcome', this)"><span class="dot dot-green"></span>Welcome & Greeting</div>
+      <div class="sidebar-link" onclick="showSection('booking', this)"><span class="dot dot-gold"></span>Bookings & Reservations</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">During the Visit</div>
+      <div class="sidebar-link" onclick="showSection('payment', this)"><span class="dot dot-gold"></span>Payment & Checkout</div>
+      <div class="sidebar-link" onclick="showSection('retail', this)"><span class="dot dot-blue"></span>Retail & Products</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Difficult Situations</div>
+      <div class="sidebar-link" onclick="showSection('complaint', this)"><span class="dot dot-red"></span>Complaints</div>
+      <div class="sidebar-link" onclick="showSection('noshow', this)"><span class="dot dot-red"></span>No-shows & Late Arrivals</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Digital</div>
+      <div class="sidebar-link" onclick="showSection('digital', this)"><span class="dot dot-blue"></span>WhatsApp / Instagram</div>
+    </div>
+  </nav>
+
+  <div class="content" id="mainContent">
+
+    <!-- ══════════════════════════════════════════
+         WELCOME & GREETING
+    ══════════════════════════════════════════ -->
+    <div class="section visible" id="section-welcome" data-category="welcome">
+
+      <div class="section-header">
+        <div class="section-icon icon-green">👋</div>
+        <div>
+          <div class="section-title">Welcome &amp; Greeting</div>
+          <div class="section-subtitle">First impressions define the whole experience</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">✨</span>
+        <span><strong>Golden rule:</strong> Stand up, make eye contact, and smile before the client reaches the desk. Greet within 5 seconds of them entering.</span>
+      </div>
+
+      <div class="scenario" data-tags="welcome greeting">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">🟢 New client — first visit</div>
+          <div class="scenario-tags"><span class="tag tag-both">EN + TH</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "Welcome to Micha &amp; Justin! Is this your first time visiting us?" <br><br>
+              <em style="color:var(--muted)">[If yes:]</em> "Wonderful — we're so happy to have you! May I get your name and a phone number for our records? I'll let your stylist know you're here."
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">Thai</div>
+            <div class="script-text thai">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "ยินดีต้อนรับค่ะ / ครับ นี่ครั้งแรกที่มาใช้บริการกับเราไหมคะ / ครับ?" <br><br>
+              <em style="color:var(--muted)">[ถ้าใช่:]</em> "ดีใจมากเลยค่ะ / ครับ ขอชื่อและเบอร์โทรศัพท์เพื่อบันทึกข้อมูลด้วยได้ไหมคะ / ครับ? จะแจ้งช่างให้ทราบนะคะ / ครับ"
+            </div>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span>After taking their name, repeat it back once to confirm the spelling and make them feel recognized.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="welcome greeting returning">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">🔄 Returning client</div>
+          <div class="scenario-tags"><span class="tag tag-both">EN + TH</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "Welcome back, <span class="placeholder">[Name]</span>! Great to see you again. <span class="placeholder">[Stylist name]</span> will be ready for you shortly — can I offer you something to drink while you wait?"
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">Thai</div>
+            <div class="script-text thai">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "ยินดีต้อนรับกลับมานะคะ / ครับ คุณ<span class="placeholder">[ชื่อ]</span>! ดีใจที่ได้เจออีกครั้งค่ะ / ครับ ช่าง<span class="placeholder">[ชื่อช่าง]</span>จะพร้อมในอีกสักครู่นะคะ / ครับ ระหว่างรอขอเครื่องดื่มอะไรไหมคะ / ครับ?"
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="welcome walkin">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">🚶 Walk-in without appointment</div>
+          <div class="scenario-tags"><span class="tag tag-both">EN + TH</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English — Slot available</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "Welcome! We do have availability today. What service were you looking for? Let me check which stylist can take care of you."
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">English — No slot available</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "Thank you for coming in! Unfortunately we're fully booked today. We'd love to make an appointment for you — the next available slot is <span class="placeholder">[day/time]</span>. Would that work for you? You can also book anytime through our Fresha page."
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">Thai — ไม่มีคิวว่าง</div>
+            <div class="script-text thai">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "ขอบคุณที่มาค่ะ / ครับ วันนี้คิวเต็มแล้วนะคะ / ครับ แต่จองคิวล่วงหน้าให้เลยได้เลย คิวว่างถัดไปคือ<span class="placeholder">[วัน/เวลา]</span>นะคะ / ครับ สะดวกไหมคะ / ครับ?"
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="welcome drinks waiting">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">☕ Offering drinks &amp; waiting time</div>
+          <div class="scenario-tags"><span class="tag tag-both">EN + TH</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "While you wait, can I offer you water, coffee, or tea? <span class="placeholder">[Stylist name]</span> will be with you in approximately <span class="placeholder">[X]</span> minutes."
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">Thai</div>
+            <div class="script-text thai">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "ระหว่างรอ ขอน้ำ กาแฟ หรือชาไหมคะ / ครับ? ช่าง<span class="placeholder">[ชื่อ]</span>จะมาประมาณ <span class="placeholder">[X]</span> นาทีนะคะ / ครับ"
+            </div>
+          </div>
+          <div class="rule-box">
+            <span>⚠️</span>
+            <span>Never say "I don't know" when asked about waiting time. Check with the stylist first, then give an estimate. If longer than 15 min, always apologize and offer the option to reschedule.</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /welcome -->
+
+
+    <!-- ══════════════════════════════════════════
+         BOOKINGS
+    ══════════════════════════════════════════ -->
+    <div class="section" id="section-booking" data-category="booking">
+
+      <div class="section-header">
+        <div class="section-icon icon-gold">📅</div>
+        <div>
+          <div class="section-title">Bookings &amp; Reservations</div>
+          <div class="section-subtitle">Phone, in-person, and rescheduling requests</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <span>ℹ️</span>
+        <span>Always confirm: <strong>service type, stylist preference, date &amp; time, client name, phone number</strong>. Enter everything in Fresha before ending the call/conversation.</span>
+      </div>
+
+      <div class="scenario" data-tags="booking phone call">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">📞 Incoming phone call — booking request</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "Good <span class="placeholder">[morning/afternoon/evening]</span>, Micha &amp; Justin Hair Salon, this is <span class="placeholder">[your name]</span> speaking — how can I help you?"<br><br>
+              <em style="color:var(--muted)">[After request:]</em> "Of course! What service are you interested in, and do you have a preferred stylist or date in mind?"<br><br>
+              <em style="color:var(--muted)">[To confirm:]</em> "Let me confirm: that's a <span class="placeholder">[service]</span> with <span class="placeholder">[stylist]</span> on <span class="placeholder">[date]</span> at <span class="placeholder">[time]</span>. May I take your name and a contact number? You'll receive a confirmation message shortly."
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Open Fresha on the tablet/computer</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Check availability for requested date &amp; stylist</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Create booking and enter client details</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Confirm details back to client before hanging up</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="booking reschedule cancel">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">🔁 Client wants to reschedule or cancel</div>
+          <div class="scenario-tags"><span class="tag tag-both">EN + TH</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              <em style="color:var(--muted)">[Reschedule:]</em> "No problem at all! Let me find the next available slot that works for you. What dates or times are best?"<br><br>
+              <em style="color:var(--muted)">[Cancel, no rebooking:]</em> "Of course, I've cancelled that for you. We'd love to see you again whenever you're ready — you can always book online or give us a call."
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">Thai</div>
+            <div class="script-text thai">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "ไม่เป็นไรเลยค่ะ / ครับ ขอดูคิวว่างที่ตรงกับคุณได้เลย วันหรือเวลาไหนสะดวกคะ / ครับ?"
+            </div>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span>Always try to rebook before ending. Say: <em>"While I have you — would you like to lock in the next appointment so you don't miss a slot?"</em></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="booking stylist preference">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">✂️ Client requests a specific stylist who isn't available</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "<span class="placeholder">[Stylist name]</span> isn't available on that day, unfortunately. They do have a slot on <span class="placeholder">[alternative date/time]</span> — would that work? Alternatively, I can suggest one of our other talented stylists if you'd like to come sooner."
+            </div>
+          </div>
+          <div class="rule-box">
+            <span>⚠️</span>
+            <span>Never speak negatively about any stylist. Never say "they're busy with another client" — simply offer alternatives.</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /booking -->
+
+
+    <!-- ══════════════════════════════════════════
+         PAYMENT
+    ══════════════════════════════════════════ -->
+    <div class="section" id="section-payment" data-category="payment">
+
+      <div class="section-header">
+        <div class="section-icon icon-gold">💳</div>
+        <div>
+          <div class="section-title">Payment &amp; Checkout</div>
+          <div class="section-subtitle">Smooth, confident, and professional</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <span>ℹ️</span>
+        <div>
+          <strong>Accepted payments:</strong> Cash (THB), PromptPay QR, credit/debit card.<br>
+          Always process payment through Fresha for automatic receipt and record.
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="payment checkout standard">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">💰 Standard checkout</div>
+          <div class="scenario-tags"><span class="tag tag-both">EN + TH</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "I hope you loved your service today! Your total today is <span class="placeholder">[amount]</span> THB. Will you be paying by card, cash, or PromptPay?"<br><br>
+              <em style="color:var(--muted)">[After payment:]</em> "All done — thank you so much! Shall I send your receipt to <span class="placeholder">[email/phone]</span>? We'd love to see you again — would you like to book your next appointment before you go?"
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">Thai</div>
+            <div class="script-text thai">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "หวังว่าจะชอบบริการวันนี้นะคะ / ครับ ยอดรวมทั้งหมด <span class="placeholder">[จำนวน]</span> บาทค่ะ / ครับ จะชำระด้วยบัตร เงินสด หรือพร้อมเพย์คะ / ครับ?"
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="payment discount voucher">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">🏷️ Client has a discount or voucher</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "Absolutely, let me apply that for you." <span class="placeholder">[Apply in Fresha]</span> "Your updated total is <span class="placeholder">[amount]</span> THB — how would you like to pay?"
+            </div>
+          </div>
+          <div class="rule-box">
+            <span>⚠️</span>
+            <span>If you are unsure whether a discount is valid, do NOT apply it. Say: <em>"Let me just confirm this with the manager — one moment please."</em> Then check with Justin or Micha before proceeding.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="payment price question">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">❓ Client questions the price</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "Of course, let me walk you through that. The <span class="placeholder">[service]</span> is <span class="placeholder">[price]</span> THB, and we added <span class="placeholder">[additional service/product]</span> which is <span class="placeholder">[price]</span> THB, giving us a total of <span class="placeholder">[total]</span> THB. Does that all make sense?"
+            </div>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span>If a client genuinely disputes a charge, stay calm. Do not argue. Say: <em>"I understand — let me check with the stylist and my manager to make sure everything is correct."</em></span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /payment -->
+
+
+    <!-- ══════════════════════════════════════════
+         RETAIL
+    ══════════════════════════════════════════ -->
+    <div class="section" id="section-retail" data-category="retail">
+
+      <div class="section-header">
+        <div class="section-icon icon-blue">🧴</div>
+        <div>
+          <div class="section-title">Retail &amp; Product Sales</div>
+          <div class="section-subtitle">Recommend naturally — never push</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">✨</span>
+        <span>The best moment to mention products is <strong>after the service</strong>, when the client is happy. Always tie the recommendation to what was used on them during the appointment.</span>
+      </div>
+
+      <div class="scenario" data-tags="retail product recommend">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">🛍️ Recommending a product at checkout</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "By the way — your stylist used <span class="placeholder">[product name]</span> on you today, which is why your hair looks so <span class="placeholder">[shiny/smooth/voluminous]</span>. We have it available here if you'd like to take it home — it's <span class="placeholder">[price]</span> THB."
+            </div>
+          </div>
+          <div class="rule-box">
+            <span>⚠️</span>
+            <span>Never recommend a product you don't know was used. Check with the stylist first if unsure. Do not make up product benefits.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="retail price product info">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">❓ Client asks about a product on the shelf</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "That's a great choice! The <span class="placeholder">[product name]</span> is <span class="placeholder">[one-line benefit]</span>. It's <span class="placeholder">[price]</span> THB. Would you like to try it, or shall I ask your stylist if it's right for your hair type?"
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /retail -->
+
+
+    <!-- ══════════════════════════════════════════
+         COMPLAINTS
+    ══════════════════════════════════════════ -->
+    <div class="section" id="section-complaint" data-category="complaint">
+
+      <div class="section-header">
+        <div class="section-icon icon-red">🛠️</div>
+        <div>
+          <div class="section-title">Complaints &amp; Difficult Situations</div>
+          <div class="section-subtitle">Stay calm. Listen fully. Never argue.</div>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <span>🔴</span>
+        <div>
+          <strong>Key rule:</strong> You are never authorized to offer refunds or free services on your own. Your job is to listen, empathize, and escalate to Justin or Micha. Do this calmly and without making the client feel dismissed.
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="complaint unhappy result">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">😟 Client is unhappy with their result</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "I'm really sorry to hear that — your satisfaction is so important to us. Thank you for telling me. I'd like to make sure we sort this out for you properly. Can I ask my manager to come speak with you for a moment? I want to make sure you leave happy."
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Listen without interrupting</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Apologize sincerely (do NOT admit fault or blame the stylist)</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Immediately get Justin or Micha — do not try to resolve alone</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Offer the client a seat and a drink while they wait</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="complaint rude aggressive client">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">😤 Rude or aggressive client</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "I hear you, and I want to help. I'd like to bring in my manager so we can find the best solution for you right away."
+            </div>
+          </div>
+          <div class="rule-box">
+            <span>⚠️</span>
+            <span>If a client becomes verbally abusive or threatening, you are not required to continue the conversation alone. Excuse yourself politely, get a manager immediately, and do not raise your voice.</span>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span>Lower your voice slightly when a client raises theirs. This naturally calms the energy without escalating.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="complaint waiting long time">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">⏳ Client complaining about long wait</div>
+          <div class="scenario-tags"><span class="tag tag-both">EN + TH</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "I'm so sorry for the wait — I completely understand your frustration. <span class="placeholder">[Stylist name]</span> is finishing up right now and will be with you in approximately <span class="placeholder">[X]</span> minutes. Can I get you anything while you wait? And again, I apologize for the delay."
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">Thai</div>
+            <div class="script-text thai">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "ขออภัยที่รอนานนะคะ / ครับ เข้าใจดีเลยค่ะ / ครับ ช่าง<span class="placeholder">[ชื่อ]</span>กำลังเสร็จแล้วค่ะ / ครับ อีกประมาณ <span class="placeholder">[X]</span> นาทีนะคะ / ครับ ระหว่างรอขออะไรเพิ่มเติมไหมคะ / ครับ?"
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /complaint -->
+
+
+    <!-- ══════════════════════════════════════════
+         NO-SHOWS
+    ══════════════════════════════════════════ -->
+    <div class="section" id="section-noshow" data-category="noshow">
+
+      <div class="section-header">
+        <div class="section-icon icon-red">🕐</div>
+        <div>
+          <div class="section-title">No-shows &amp; Late Arrivals</div>
+          <div class="section-subtitle">Firm but always polite</div>
+        </div>
+      </div>
+
+      <table class="ref-table">
+        <tr><th>Situation</th><th>Action</th></tr>
+        <tr><td>Client is 0–10 min late</td><td>No action needed — welcome them normally</td></tr>
+        <tr><td>Client is 10–20 min late</td><td>Send a WhatsApp reminder, notify stylist</td></tr>
+        <tr><td>Client is 20+ min late</td><td>Call client, check with stylist on availability; may need to shorten service</td></tr>
+        <tr><td>No-show after 30 min</td><td>Mark as no-show in Fresha, notify Justin/Micha</td></tr>
+      </table>
+
+      <div class="scenario" data-tags="noshow late arrival">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">📲 Calling a late or no-show client</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "Hi, this is <span class="placeholder">[your name]</span> from Micha &amp; Justin Hair Salon. I'm calling because we have you scheduled for <span class="placeholder">[time]</span> today — just wanted to check if you're on your way or if there's been a change of plans?"
+            </div>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span>Keep the tone friendly — assume something came up, don't accuse. Many no-shows rebook when treated kindly.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="noshow client arrives very late">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">😬 Client arrives very late — stylist no longer available</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              "Welcome! I'm so glad you made it — I do have to let you know that unfortunately, because we weren't able to reach you, <span class="placeholder">[stylist name]</span>'s slot has been given to another client. I'm really sorry about that. Let me see what we can do — we may be able to offer you a shorter service today or rebook you for the earliest possible slot. Which would you prefer?"
+            </div>
+          </div>
+          <div class="rule-box">
+            <span>⚠️</span>
+            <span>Never turn away a late client rudely. Always offer an alternative. Confirm with Justin or Micha before making any promises.</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /noshow -->
+
+
+    <!-- ══════════════════════════════════════════
+         WHATSAPP / INSTAGRAM
+    ══════════════════════════════════════════ -->
+    <div class="section" id="section-digital" data-category="digital">
+
+      <div class="section-header">
+        <div class="section-icon icon-blue">💬</div>
+        <div>
+          <div class="section-title">WhatsApp &amp; Instagram Messages</div>
+          <div class="section-subtitle">Fast, warm, and always professional</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <span>ℹ️</span>
+        <div>
+          <strong>Response time goal:</strong> Reply within <strong>30 minutes</strong> during business hours.<br>
+          Outside hours: reply the next morning. Never leave a message unread overnight without a response.
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">✨</span>
+        <span>Always end messages with a question or call to action — make it easy for the client to say yes. Use 1–2 emojis max to keep it friendly without looking unprofessional.</span>
+      </div>
+
+      <!-- MANDATORY FLOW BOX -->
+      <div style="background:var(--charcoal);border-radius:10px;padding:18px 20px;margin-bottom:20px;">
+        <div style="color:var(--gold-light);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:12px;">⚡ Mandatory sequence — every new booking confirmation</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:12px;color:#fff;font-size:13px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--charcoal);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+            Send appointment confirmation message
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;color:#fff;font-size:13px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--charcoal);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+            <span>If <strong style="color:var(--gold-light);">new client</strong>: send Google Maps location link</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;color:#fff;font-size:13px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--charcoal);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+            <span>If <strong style="color:var(--gold-light);">new client</strong>: send the salon photo so they can recognize the building</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;color:#fff;font-size:13px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--charcoal);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+            Send closing thank-you message
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario open" data-tags="digital whatsapp appointment confirmation">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">✅ Step 1 — Appointment confirmation (every booking)</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="rule-box">
+            <span>🔴</span>
+            <span><strong>Always send this after every booking is confirmed</strong> — in WhatsApp, Instagram DM, or by text. Use exact wording.</span>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">English — send as-is, replace placeholders</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              I confirm your appointment on <span class="placeholder">[Day, Date of Month]</span> at <span class="placeholder">[time]</span>.<br><br>
+              <em style="color:var(--muted)">Example: I confirm your appointment on Wednesday 1st of July at 12pm.</em>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital whatsapp new client location maps photo">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">📍 Steps 2 &amp; 3 — New client: location + salon photo</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="tip-box">
+            <span class="tip-icon">📌</span>
+            <span>Only send this to <strong>new clients</strong> (first visit). Returning clients already know where we are.</span>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">English — Message 1: location link</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              Here is our location on Google Maps 📍<br>
+              https://maps.app.goo.gl/ZrJ9qYzhmgwtVghF8
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">English — Message 2: salon photo</div>
+            <div class="script-text" style="background:var(--bg);padding:12px 16px;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              <em style="color:var(--muted)">Send the salon exterior photo so the client can easily recognize the building when they arrive.</em><br><br>
+              <div style="margin-top:8px;border-radius:8px;overflow:hidden;max-width:280px;border:1px solid var(--border);">
+                <img src="./salon.jpg" alt="Micha & Justin Hair Salon exterior" style="width:100%;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+                <div style="display:none;padding:12px;font-size:12px;color:var(--muted);background:var(--bg);">📷 Salon exterior photo — save this image to your phone and send it via WhatsApp</div>
+              </div>
+              <div style="margin-top:10px;font-size:12px;color:var(--muted);">💾 Save this photo to your phone and send it directly in WhatsApp/Instagram.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital whatsapp closing thankyou confirmation">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">💛 Step 4 — Closing thank-you message</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English — send after location / or directly for returning clients</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              We thank you and we are looking forward to welcoming you in our salon! 😊
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital whatsapp reschedule appointment change">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">🔁 Rescheduling confirmation message</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="rule-box">
+            <span>⚠️</span>
+            <span>Always update the appointment in Fresha <strong>before</strong> sending this message. Never confirm a reschedule that isn't yet in the system.</span>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">English — exact wording</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              I reschedule your appointment to <span class="placeholder">[Day, Date of Month]</span> at <span class="placeholder">[time]</span>.<br><br>
+              <em style="color:var(--muted)">Example: I reschedule your appointment to Thursday 2nd of July at 12pm.</em>
+            </div>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span>After the reschedule message, always follow up with the closing thank-you: <em>"We thank you and we are looking forward to welcoming you in our salon! 😊"</em></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital whatsapp service not available not offered">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">🚫 Client asks for a service we don't offer</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English — exact wording</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              Unfortunately we don't offer this service or product.<br><br>
+              <em style="color:var(--muted)">If relevant, add: "However, we'd be happy to help you with [alternative service]. Would you like to know more?"</em>
+            </div>
+          </div>
+          <div class="rule-box">
+            <span>⚠️</span>
+            <span>If you are unsure whether we offer a service, <strong>do not guess</strong>. Check with Justin or Micha first before replying.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital whatsapp sunday closed day off">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">📵 Client wants to book on Sunday (we are closed)</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="rule-box">
+            <span>🔴</span>
+            <span><strong>Critical:</strong> You must always follow up the "we are closed" message with an alternative day offer. Never leave the client without a next step.</span>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">English — exact wording (two messages)</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              Unfortunately we are closed on Sunday.<br><br>
+              Would you be available on another day? / Would you like to come on another day?
+            </div>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span>Use either follow-up question — both are correct. The important thing is that you <strong>always ask it</strong>. Never stop at "we are closed."</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital whatsapp instagram booking enquiry">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">📩 Booking enquiry via WhatsApp / DM</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              Hi <span class="placeholder">[Name if known]</span>! 😊 Thanks for reaching out to Micha &amp; Justin.<br><br>
+              We'd love to book you in! Could you let us know:<br>
+              – What service you're looking for?<br>
+              – Your preferred date &amp; time?<br>
+              – Any stylist preference?<br><br>
+              You can also book directly through our Fresha page: <span class="placeholder">[link]</span>
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">Thai</div>
+            <div class="script-text thai">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              สวัสดีค่ะ / ครับ <span class="placeholder">[ชื่อ]</span> 😊 ขอบคุณที่ติดต่อมานะคะ / ครับ<br><br>
+              ยินดีจองให้เลยค่ะ / ครับ รบกวนแจ้ง:<br>
+              – บริการที่ต้องการ?<br>
+              – วันและเวลาที่สะดวก?<br>
+              – มีช่างประจำไหมคะ / ครับ?<br><br>
+              หรือจองออนไลน์ได้เลยที่: <span class="placeholder">[ลิงก์]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital instagram price list service menu pricing cost how much">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">💸 Client asks "how much does it cost?" / price question</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+
+          <!-- MANDATORY SEQUENCE -->
+          <div style="background:var(--charcoal);border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+            <div style="color:var(--gold-light);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:10px;">⚡ Mandatory sequence — every price question</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:12px;color:#fff;font-size:13px;">
+                <div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--charcoal);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+                Send the <strong style="color:var(--gold-light);">price list image</strong> (screenshot of the menu below)
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;color:#fff;font-size:13px;">
+                <div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--charcoal);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+                Send the <strong style="color:var(--gold-light);">hair length guide image</strong> (S / M / L / XL / XXL photo)
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;color:#fff;font-size:13px;">
+                <div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--charcoal);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+                <strong style="color:var(--gold-light);">Then</strong> answer the price question with a specific confirmation (see below)
+              </div>
+            </div>
+          </div>
+
+          <!-- IMAGES TO SEND -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+            <div>
+              <div class="script-lang">📋 Image 1 — Price list</div>
+              <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg);">
+                <img src="./pricelist.jpg" alt="Micha & Justin Price List" style="width:100%;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+                <div style="display:none;padding:12px;font-size:12px;color:var(--muted);">📋 Price list — save &amp; send via WhatsApp</div>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center;">Save to phone → send in WhatsApp/DM</div>
+            </div>
+            <div>
+              <div class="script-lang">📏 Image 2 — Hair length guide</div>
+              <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#000;">
+                <img src="./hairlength.jpg" alt="Hair length S M L XL XXL" style="width:100%;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+                <div style="display:none;padding:12px;font-size:12px;color:var(--muted);">📏 Hair length guide — save &amp; send via WhatsApp</div>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center;">Save to phone → send in WhatsApp/DM</div>
+            </div>
+          </div>
+
+          <!-- PRICE CONFIRMATION RULE -->
+          <div class="rule-box">
+            <span>🔴</span>
+            <div>
+              <strong>Critical rule — confirming a price:</strong><br>
+              Never just say "Yes" or "Correct" when a client mentions a price. Always confirm with the <strong>full service name + hair length + price</strong>.<br><br>
+              ✅ Correct: <em>"Yes, Full Head Highlight / Lowlight + Toner for hair length S is 5,000 THB."</em><br>
+              ❌ Wrong: <em>"Yes, that's correct."</em> or <em>"Yes, 5,000."</em>
+            </div>
+          </div>
+
+          <div class="script-block">
+            <div class="script-lang">English — price confirmation examples</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              Yes, <span class="placeholder">[Service name]</span> for hair length <span class="placeholder">[S / M / L / XL / XXL]</span> is <span class="placeholder">[price]</span> THB.<br><br>
+              <em style="color:var(--muted)">Examples:<br>
+              "Yes, French Balayage + Toner for hair length M is 5,500 THB."<br>
+              "Yes, Organic Ammonia-Free Hair Color (INOA) for hair length L is 6,000 THB."<br>
+              "Yes, DD Keratin Smoothing Pro Silk for hair length S is 4,500 THB."</em>
+            </div>
+          </div>
+
+          <!-- QUICK PRICE REFERENCE TABLE -->
+          <div class="script-lang" style="margin-top:16px;">Quick price reference — Color Services (THB)</div>
+          <table class="ref-table" style="font-size:12px;">
+            <tr><th>Service</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr>
+            <tr><td>Root Touch-Up (Ammonia)</td><td>2,000</td><td>2,000</td><td>2,000</td><td>2,000</td><td>2,000</td></tr>
+            <tr><td>Organic Ammonia-Free Root Touch-Up</td><td>2,500</td><td>2,500</td><td>2,500</td><td>2,500</td><td>2,500</td></tr>
+            <tr><td>Classic Hair Color (Ammonia)</td><td>3,500</td><td>4,500</td><td>5,500</td><td>6,500</td><td>7,500</td></tr>
+            <tr><td>Organic Ammonia-Free (INOA)</td><td>4,000</td><td>5,000</td><td>6,000</td><td>7,000</td><td>8,000</td></tr>
+            <tr><td>French Balayage + Toner</td><td>5,000</td><td>5,500</td><td>7,500</td><td>8,500</td><td>9,000</td></tr>
+            <tr><td>Full Head Highlight/Lowlight + Toner</td><td>5,000</td><td>5,500</td><td>7,500</td><td>8,500</td><td>9,000</td></tr>
+            <tr><td>Half Head Highlight/Lowlight + Toner</td><td>—</td><td>5,000</td><td>5,500</td><td>7,500</td><td>8,500</td></tr>
+            <tr><td>Full Head Bleaching</td><td>5,000</td><td>5,500</td><td>6,500</td><td>7,000</td><td>8,000</td></tr>
+            <tr><td>Root Touch-Up + Bleaching (1-2cm)</td><td>3,000</td><td>3,000</td><td>3,000</td><td>3,000</td><td>3,000</td></tr>
+            <tr><td>Toner</td><td>1,500</td><td>2,000</td><td>2,500</td><td>3,000</td><td>3,500</td></tr>
+          </table>
+
+          <div class="script-lang" style="margin-top:12px;">Hair Services (THB)</div>
+          <table class="ref-table" style="font-size:12px;">
+            <tr><th>Service</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr>
+            <tr><td>Hair Cut + Wash &amp; Blow Dry (Women)</td><td>900</td><td>900</td><td>900</td><td>900</td><td>900</td></tr>
+            <tr><td>Wash Blow Dry</td><td>500</td><td>500</td><td>600</td><td>700</td><td>800</td></tr>
+            <tr><td>Hair Cut + Wash &amp; Blow Dry (Children)</td><td colspan="5" style="text-align:center;">600</td></tr>
+            <tr><td>Hair Cut + Wash &amp; Blow Dry (Men)</td><td colspan="5" style="text-align:center;">750</td></tr>
+            <tr><td>Scalp Treatment (L'Oréal) + Hair</td><td colspan="5" style="text-align:center;">1,800</td></tr>
+          </table>
+
+          <div class="script-lang" style="margin-top:12px;">Treatments &amp; Other (THB)</div>
+          <table class="ref-table" style="font-size:12px;">
+            <tr><th>Service</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr>
+            <tr><td>Pro Longer / Vitamino / Absolute Repair</td><td>2,000</td><td>2,000</td><td>2,000</td><td>2,000</td><td>2,000</td></tr>
+            <tr><td>Metal DX 5-Steps (L'Oréal)</td><td>2,500</td><td>2,500</td><td>2,500</td><td>2,500</td><td>2,500</td></tr>
+            <tr><td>Kérastase Fusio-Dose</td><td colspan="5" style="text-align:center;">2,750</td></tr>
+            <tr><td>Kérastase Scalp Treatment</td><td colspan="5" style="text-align:center;">2,999</td></tr>
+            <tr><td>Kérastase Scalp + Fusio-Dose</td><td colspan="5" style="text-align:center;">4,500</td></tr>
+            <tr><td>Olaplex Stand-Alone</td><td>2,500</td><td>3,000</td><td>3,500</td><td>4,000</td><td>4,500</td></tr>
+            <tr><td>Olaplex Add-On</td><td>2,300</td><td>2,500</td><td>3,000</td><td>3,500</td><td>3,900</td></tr>
+            <tr><td>DD Keratin Smoothing Pro Silk</td><td>4,500</td><td>5,500</td><td>6,500</td><td>7,500</td><td>8,000</td></tr>
+            <tr><td>Brazilian Blowout</td><td>4,000</td><td>5,000</td><td>6,000</td><td>7,000</td><td>7,500</td></tr>
+            <tr><td>Normal Perm</td><td>2,500</td><td>3,000</td><td>3,500</td><td>4,000</td><td>4,500</td></tr>
+            <tr><td>Digital Perm / Straightening (L'Oréal)</td><td>4,500</td><td>5,500</td><td>6,000</td><td>6,500</td><td>7,000</td></tr>
+          </table>
+
+          <div class="script-lang" style="margin-top:12px;">Hair Extensions (THB)</div>
+          <table class="ref-table" style="font-size:12px;">
+            <tr><th>Service</th><th>40cm</th><th>50cm</th><th>60cm</th><th>70cm</th><th>80cm</th></tr>
+            <tr><td>Extensions in Black Color</td><td>6,500</td><td>7,500</td><td>8,500</td><td>—</td><td>—</td></tr>
+            <tr><td>Extensions with Color</td><td>8,300</td><td>8,800</td><td>9,300</td><td>10,900</td><td>12,300</td></tr>
+            <tr><td>Remove + Reconfirm Extensions</td><td colspan="5" style="text-align:center;">3,500</td></tr>
+          </table>
+
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital instagram photo repost review">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">📸 Client shares a photo of their result / tags us</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English — DM reply</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              Oh wow, you look absolutely stunning! 😍 Thank you so much for sharing — this made our day! We'd love to repost this on our page if you're happy for us to. ❤️
+            </div>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">English — Comment reply</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              Love seeing this! ✨ You look amazing — thank you for sharing. We can't wait to see you again! 💛
+            </div>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span>Always ask permission before reposting a client's photo. Screenshot the approval message and note the date.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital whatsapp after hours outside business hours">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">🌙 Message received outside business hours</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="script-block">
+            <div class="script-lang">English — Morning follow-up</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              Good morning! 🌸 Thanks so much for your message — we're now open and happy to help. <span class="placeholder">[Then answer their question normally]</span>
+            </div>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span>You can set up an auto-reply on WhatsApp Business for outside hours. Ask Justin for the login if it isn't already active.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario" data-tags="digital negative review google complaint online">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <div class="scenario-title">⭐ Responding to a negative online review</div>
+          <div class="scenario-tags"><span class="tag tag-en">EN</span></div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="scenario-body">
+          <div class="rule-box">
+            <span>🔴</span>
+            <span><strong>Never respond to a negative review without checking with Justin or Micha first.</strong> Show them the review and draft your reply together.</span>
+          </div>
+          <div class="script-block">
+            <div class="script-lang">English — Template (to be approved first)</div>
+            <div class="script-text">
+              <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+              Thank you for taking the time to share your feedback — we're sorry to hear your experience didn't meet your expectations. At Micha &amp; Justin, we take all feedback seriously and would love the opportunity to make this right. Please reach out to us directly at <span class="placeholder">[contact]</span> so we can look into this for you.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /digital -->
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<footer>
+  Micha &amp; Justin Hair Salon · Bangkok · For internal staff use only · Updated 2025
+</footer>
+
+<script>
+  function showSection(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('section-' + id).classList.add('visible');
+    el.classList.add('active');
+    // reset filter tab
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    document.querySelector('.filter-tab').classList.add('active');
+    document.getElementById('searchInput').value = '';
+  }
+
+  function filterTab(cat, el) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('searchInput').value = '';
+
+    if (cat === 'all') {
+      document.querySelectorAll('.section').forEach(s => s.classList.add('visible'));
+      document.querySelectorAll('.scenario').forEach(s => s.classList.remove('hidden'));
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    } else {
+      document.querySelectorAll('.section').forEach(s => {
+        s.classList.toggle('visible', s.dataset.category === cat);
+      });
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    }
+  }
+
+  function filterContent() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    if (!q) {
+      document.querySelectorAll('.section').forEach(s => s.classList.add('visible'));
+      document.querySelectorAll('.scenario').forEach(s => s.classList.remove('hidden'));
+      return;
+    }
+    document.querySelectorAll('.section').forEach(s => s.classList.add('visible'));
+    document.querySelectorAll('.scenario').forEach(sc => {
+      const text = sc.textContent.toLowerCase();
+      sc.classList.toggle('hidden', !text.includes(q));
+    });
+  }
+
+  function toggleScenario(header) {
+    header.parentElement.classList.toggle('open');
+  }
+
+  function copyScript(btn) {
+    const block = btn.parentElement;
+    const text = block.innerText.replace(/^Copy\n?/, '').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  // Open first scenario by default for demo feel
+  document.querySelector('.scenario .scenario-header').click();
+</script>
+</body>
+</html>
